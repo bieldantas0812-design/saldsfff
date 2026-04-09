@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TÓRIO TOOLS | Whisk Automation</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="brand">TÓRIO</span> <span class="tools">TOOLS</span>
+      </div>
+      <div class="subtitle">Whisk Studio Automation</div>
+      <button id="btnOptions" class="icon-btn" title="Configurações">⚙️</button>
+    </header>
+
+    <main id="mainView">
+      <!-- Input Section -->
+      <section id="inputSection" class="card">
+        <div class="section-header">
+          <h3>Fila de Prompts</h3>
+          <span id="promptCount" class="badge">0 prompts</span>
+        </div>
+        
+        <textarea id="promptInput" placeholder="Cole seus prompts aqui...&#10;Um prompt por linha."></textarea>
+        
+        <div class="button-group">
+          <button id="btnPaste" class="secondary-btn">Colar</button>
+          <button id="btnClear" class="secondary-btn">Limpar</button>
+          <button id="btnStart" class="primary-btn">Iniciar Automação</button>
+        </div>
+      </section>
+
+      <!-- Progress Section (Hidden by default) -->
+      <section id="progressSection" class="card hidden">
+        <div class="section-header">
+          <h3>Executando...</h3>
+          <span id="progressPercent" class="badge">0%</span>
+        </div>
+
+        <div class="progress-container">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Atual</span>
+            <span id="statCurrent" class="stat-value">0/0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Imagens</span>
+            <span id="statImages" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Falhas</span>
+            <span id="statFailed" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="current-prompt-box">
+          <span class="label">Prompt Atual:</span>
+          <p id="currentPromptText">Aguardando...</p>
+        </div>
+
+        <div class="button-group">
+          <button id="btnPause" class="secondary-btn">Pausar</button>
+          <button id="btnResume" class="primary-btn hidden">Continuar</button>
+          <button id="btnStop" class="danger-btn">Interromper</button>
+        </div>
+      </section>
+
+      <!-- Log Section -->
+      <section id="logSection" class="card">
+        <div class="section-header">
+          <h3>Log de Execução</h3>
+          <button id="btnClearLogs" class="text-btn">Limpar</button>
+        </div>
+        <div id="logContainer" class="log-container">
+          <div class="log-entry info">Aguardando início...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="status-bar">
+        <span id="connectionStatus" class="status-offline">Desconectado do Whisk</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

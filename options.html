@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações | TÓRIO TOOLS</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <aside>
+      <div class="logo">
+        <span class="brand">TÓRIO</span> <span class="tools">TOOLS</span>
+      </div>
+      <nav>
+        <button class="nav-item active" data-target="settings">Configurações</button>
+        <button class="nav-item" data-target="projects">Projetos</button>
+        <button class="nav-item" data-target="history">Histórico</button>
+        <button class="nav-item" data-target="about">Sobre</button>
+      </nav>
+    </aside>
+
+    <main>
+      <!-- Settings Section -->
+      <section id="settings" class="content-section">
+        <h1>Configurações Globais</h1>
+        
+        <div class="settings-group">
+          <h2>Automação</h2>
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Delay entre prompts (ms)</label>
+              <span>Tempo de espera após finalizar um prompt e iniciar o próximo.</span>
+            </div>
+            <input type="number" id="delayBetweenPrompts" value="3000">
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Delay de verificação (ms)</label>
+              <span>Frequência com que a extensão verifica se a imagem está pronta.</span>
+            </div>
+            <input type="number" id="delayBetweenChecks" value="2000">
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Máximo de tentativas</label>
+              <span>Número de vezes que tentará gerar o mesmo prompt em caso de erro.</span>
+            </div>
+            <input type="number" id="maxRetries" value="3">
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h2>Downloads</h2>
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Nome base do projeto</label>
+              <span>Prefixo usado nos nomes dos arquivos baixados.</span>
+            </div>
+            <input type="text" id="projectName" value="whisk_project">
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Download Automático</label>
+              <span>Baixar as imagens assim que forem detectadas.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autoDownload" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnSaveSettings" class="primary-btn">Salvar Configurações</button>
+          <button id="btnResetSettings" class="secondary-btn">Resetar Padrões</button>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="content-section hidden">
+        <h1>Meus Projetos</h1>
+        <div class="empty-state">
+          <p>Funcionalidade em desenvolvimento. Em breve você poderá salvar e organizar suas filas por projeto.</p>
+        </div>
+      </section>
+
+      <!-- History Section -->
+      <section id="history" class="content-section hidden">
+        <div class="section-header">
+          <h1>Histórico de Execuções</h1>
+          <button id="btnClearHistory" class="danger-btn">Limpar Tudo</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <!-- History items will be injected here -->
+          <div class="empty-state">Nenhuma execução registrada.</div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="content-section hidden">
+        <h1>Sobre o TÓRIO TOOLS</h1>
+        <div class="about-content">
+          <p>O <strong>TÓRIO TOOLS | Whisk Studio Automation</strong> foi desenvolvido para otimizar o fluxo de trabalho de criadores que utilizam o Google Whisk (Imagen).</p>
+          <p>Nossa missão é automatizar tarefas repetitivas, permitindo que você foque na criatividade dos seus prompts.</p>
+          <div class="version-info">Versão 1.0.0</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "TÓRIO TOOLS | Whisk Studio Automation",
+  "description": "Extensão para automação de prompts em lote no Google Whisk (Imagen).",
+  "requestFramePermissions": []
+}

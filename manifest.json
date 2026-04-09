@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "TÓRIO TOOLS | Whisk Studio Automation",
+  "version": "1.0.0",
+  "description": "Automação avançada para Google Whisk (Imagen). Gere imagens em lote a partir de uma lista de prompts.",
+  "permissions": [
+    "storage",
+    "downloads",
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://whisk.google.com/*",
+    "https://imagen.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://whisk.google.com/*",
+        "https://imagen.google.com/*"
+      ],
+      "js": ["utils.js", "content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["utils.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
