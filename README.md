@@ -34,6 +34,7 @@ Esta é uma extensão completa para Google Chrome projetada para automatizar a g
 5. Acompanhe o progresso e os downloads automáticos.
 
 ## Notas de Desenvolvimento
+- **Ícones:** Removi as referências de ícones do `manifest.json` para evitar erros de carregamento, já que não posso gerar arquivos de imagem diretamente. Você pode adicionar seus próprios ícones na pasta `icons/` e restaurar as referências no manifesto se desejar.
 - A detecção de elementos na página do Whisk utiliza seletores robustos para garantir funcionamento mesmo com pequenas mudanças na interface do Google.
 - O sistema de download utiliza a API `chrome.downloads`, garantindo que os arquivos sejam salvos na sua pasta padrão de downloads de forma organizada.
 - O estado da automação é persistido, permitindo que você feche o popup sem interromper o processo (o background script continua rodando).
